@@ -69,3 +69,14 @@ Add each genuine certificate in the `#certificates` section of `templates/index.
 
 ### Data analyst portfolio projects
 For each project, state the business question, dataset and source, cleaning steps, tools used, key findings and recommendation. Link to a dashboard or GitHub repository when available. Label unfinished work clearly as in development.
+
+
+## Deploy on Render
+1. Push the project to GitHub.
+2. In Render, create a **Web Service** and connect the GitHub repository.
+3. Select the `main` branch and Python runtime.
+4. Set the build command to `pip install -r requirements.txt`.
+5. Set the start command to `gunicorn app:app`.
+6. Add a `SECRET_KEY` environment variable in Render. Generate a private value locally with `python -c "import secrets; print(secrets.token_hex(32))"` and paste it into Render; do not commit it to GitHub.
+
+The contact form stores messages in SQLite and does not email them. Render's default filesystem is temporary, so messages can be lost after a restart or deploy. Use persistent storage or a managed database if you need to keep submitted messages.

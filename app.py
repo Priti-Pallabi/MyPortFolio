@@ -1,10 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
+import os
 import sqlite3
 from pathlib import Path
 
 app = Flask(__name__)
-app.secret_key = "change-this-to-a-random-secret-before-deployment"
-DB_PATH = Path(__file__).with_name("portfolio.db")
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-only-change-before-deploy")
+DB_PATH = Path(os.environ.get("DATABASE_PATH", Path(__file__).with_name("portfolio.db")))
 
 
 def init_db():
@@ -19,6 +20,10 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+
+# Gunicorn imports this module instead of running it as __main__.
+init_db()
 
 
 @app.route("/")
@@ -51,5 +56,4 @@ def contact():
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
